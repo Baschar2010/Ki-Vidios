@@ -1,0 +1,22 @@
+# Ki Vidios
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+.DS_Store
+Thumbs.db
+work/
+projects/*.tmp
+*.log
+.env
+.env.*
+*.keystore
+*.jks
+node_modules/
+dist/
+build/
+android/.gradle/
+android/local.properties
+
+projects/
+

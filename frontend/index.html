@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ki Vidios</title>
+  <meta name="theme-color" content="#7c5cff" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <style>
+    :root{--bg:#0b1020;--card:#141b2d;--muted:#93a4c7;--text:#eef3ff;--accent:#7c5cff;--accent2:#2dd4bf;--line:#24314f;--err:#ff8a8a;}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#0b1020,#10182a);color:var(--text)}
+    .wrap{max-width:1150px;margin:0 auto;padding:24px}
+    .hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 10px 30px rgba(124,92,255,.35)}
+    h1{margin:0;font-size:32px} .sub{color:var(--muted);margin-top:4px}
+    .badge{padding:8px 12px;border:1px solid #2a5f52;background:#102a26;color:#9ef0d8;border-radius:999px;font-size:13px}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(20,27,45,.95);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    h2{margin:0 0 14px 0;font-size:18px}
+    label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+    textarea,input,select{width:100%;background:#0e1526;color:var(--text);border:1px solid #2a3657;border-radius:12px;padding:12px 14px;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    @media (max-width:700px){.row{grid-template-columns:1fr}}
+    .btn{margin-top:16px;width:100%;background:linear-gradient(135deg,var(--accent),#5b8dff);color:white;border:0;padding:14px 16px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer}
+    .btn:disabled{opacity:.6;cursor:wait}
+    .btn2{background:#1a2440;border:1px solid #33466f;color:#dce8ff;padding:8px 12px;border-radius:10px;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px;line-height:1.5}
+    .err{color:var(--err)}
+    .progress{height:10px;background:#0e1526;border:1px solid #2a3657;border-radius:999px;overflow:hidden;margin-top:10px}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+    .status{margin-top:10px;font-size:14px;min-height:20px}
+    .video{width:100%;aspect-ratio:9/16;max-height:560px;background:#050912;border:1px solid #2a3657;border-radius:16px;object-fit:contain}
+    .video.landscape{aspect-ratio:16/9} .video.square{aspect-ratio:1/1}
+    .proj{padding:10px 0;border-bottom:1px solid #22304d;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .proj a{color:#9ec1ff}
+    .pill{font-size:12px;padding:6px 10px;border-radius:999px;background:#1a2440;color:#c9d7f2;border:1px solid #2a3657;text-decoration:none;display:inline-block}
+    .note{margin-top:14px;padding:12px;border-radius:12px;background:#101a1a;border:1px solid #284848;color:#bfe8dd;font-size:13px;line-height:1.5}
+    .warn{margin-top:10px;padding:10px;border-radius:10px;background:#2a1a1a;border:1px solid #5a3333;color:#ffd0d0;font-size:13px;display:none}
+    footer{margin-top:20px;color:#7f90b3;font-size:12px}
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="brand">
+        <div class="logo">Ki</div>
+        <div>
+          <h1>Ki Vidios</h1>
+          <div class="sub">KI-Videos erstellen – Text zu echtem Video (0€ lokal + kostenlose Dienste)</div>
+        </div>
+      </div>
+      <div class="badge">Projekt: Ki Vidios • 100% kostenlos</div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Neues Video erstellen</h2>
+        <label for="prompt">Videobeschreibung (Prompt)</label>
+        <textarea id="prompt" placeholder="Beispiel: A cute cat walking in a kitchen, turning its head naturally, realistic cinematic motion"></textarea>
+        <div class="row">
+          <div>
+            <label for="format">Format</label>
+            <select id="format">
+              <option value="9:16">9:16 Hochformat</option>
+              <option value="16:9">16:9 Querformat</option>
+              <option value="1:1">1:1 Quadratisch</option>
+            </select>
+          </div>
+          <div>
+            <label for="duration">Länge</label>
+            <select id="duration">
+              <option value="4">~4 s (1 Clip, schnell)</option>
+              <option value="6">~6 s (2-3 Clips)</option>
+              <option value="8">~8 s (4 Clips)</option>
+            </select>
+          </div>
+          <div>
+            <label for="language">Sprache (Projekt)</label>
+            <select id="language">
+              <option value="de">Deutsch</option>
+              <option value="ar">Arabisch</option>
+              <option value="en">Englisch</option>
+            </select>
+          </div>
+        </div>
+        <label for="dialogue">Optional: Dialog/Sprachtext (Audio wird lokal per Piper vorbereitet)</label>
+        <textarea id="dialogue" style="min-height:70px" placeholder="Optional: kurzer Text, der als Sprache erzeugt wird (Audio-Vorbereitung)"></textarea>
+        <label for="voice">Stimme (für optionalen Dialog)</label>
+        <select id="voice"><option value="">Automatisch</option></select>
+        <button id="btn" class="btn" onclick="generate()">Video erstellen</button>
+        <div class="progress"><div id="bar" class="bar"></div></div>
+        <div id="status" class="status muted">Bereit.</div>
+        <div id="errbox" class="warn"></div>
+        <div style="margin-top:10px"><button class="btn2" onclick="retryLast()">Letzten Job erneut versuchen</button></div>
+        <div class="note"><strong>Ehrlicher Status:</strong> Echte KI-Videogenerierung (sichtbare Bewegung) über getesteten kostenlosen LTX-Space. Bei Queue/Limit/Fehler zeigt Ki Vidios eine Fehlermeldung (keine Diashow, kein Fake). Audio/Dialog/Lip-Sync sind als nächste Ausbaustufe vorbereitet.</div>
+        <div id="limits" class="small" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h2>Vorschau &amp; Export</h2>
+        <video id="player" class="video" controls playsinline></video>
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a id="download" class="pill" href="#" download style="display:none">MP4 herunterladen</a>
+          <span id="meta" class="muted"></span>
+        </div>
+        <div style="margin-top:14px">
+          <h2>Projekte / Ausgaben</h2>
+          <div id="jobs" class="muted">Noch keine Jobs.</div>
+        </div>
+      </div>
+    </div>
+    <footer>Ki Vidios • Lokale App • Keine kostenpflichtigen APIs/Abos/Kreditkarten.</footer>
+  </div>
+<script>
+let currentJob=null, pollTimer=null, lastJobId=null;
+function setVideoFormat(){ const f=document.getElementById('format').value; const p=document.getElementById('player'); p.className='video'+(f==='16:9'?' landscape':f==='1:1'?' square':''); }
+document.getElementById('format').addEventListener('change', setVideoFormat);
+function showErr(msg){ const b=document.getElementById('errbox'); if(!msg){b.style.display='none';b.textContent='';return;} b.style.display='block'; b.textContent=msg; }
+async function loadStatus(){
+  try{ const r=await fetch('/api/status'); const s=await r.json();
+    const p=s.provider||{}; document.getElementById('limits').textContent = 'Videoquelle: '+(p.name||'')+' | Kosten: '+(p.cost||'0€')+' | Limits: '+(p.limits||'');
+    const v=s.voices||{}; const sel=document.getElementById('voice'); const keep=sel.value;
+    sel.innerHTML='<option value="">Automatisch</option>'+Object.entries(v).map(([k,val])=>`<option value="${k}" ${val.available?'':'disabled'}>${val.label}${val.available?'':' (nicht lokal gefunden)'}</option>`).join('');
+    if(keep) sel.value=keep;
+  }catch(e){ document.getElementById('limits').textContent='Status konnte nicht geladen werden (Backend läuft?).'; }
+}
+async function generate(){
+  const prompt=document.getElementById('prompt').value.trim();
+  if(!prompt){ alert('Bitte eine Videobeschreibung eingeben.'); return; }
+  const btn=document.getElementById('btn'); btn.disabled=true; showErr('');
+  document.getElementById('status').textContent='Starte...'; document.getElementById('bar').style.width='2%';
+  try{
+    const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      prompt, format:document.getElementById('format').value, duration_sec:Number(document.getElementById('duration').value),
+      language:document.getElementById('language').value, dialogue:document.getElementById('dialogue').value.trim(),
+      voice_id:document.getElementById('voice').value
+    })});
+    const job=await res.json(); if(!res.ok) throw new Error(job.error||'Fehler');
+    currentJob=job.id; lastJobId=job.id; if(pollTimer) clearInterval(pollTimer); pollTimer=setInterval(poll,1500); poll(); loadJobs();
+  }catch(e){ document.getElementById('status').textContent='Fehler: '+e.message; showErr(e.message); btn.disabled=false; }
+}
+async function retryLast(){
+  if(!lastJobId){ showErr('Kein vorheriger Job vorhanden.'); return; }
+  showErr(''); document.getElementById('btn').disabled=true; document.getElementById('status').textContent='Neuer Versuch...';
+  try{
+    const res=await fetch('/api/jobs/'+lastJobId+'/retry',{method:'POST'}); const job=await res.json(); if(!res.ok) throw new Error(job.error||'Fehler');
+    currentJob=job.id; if(pollTimer) clearInterval(pollTimer); pollTimer=setInterval(poll,1500); poll(); loadJobs();
+  }catch(e){ document.getElementById('status').textContent='Fehler: '+e.message; showErr(e.message); document.getElementById('btn').disabled=false; }
+}
+async function poll(){
+  if(!currentJob) return;
+  try{
+    const res=await fetch('/api/jobs/'+currentJob); const job=await res.json();
+    lastJobId=job.id||lastJobId;
+    document.getElementById('bar').style.width=(job.progress||0)+'%';
+    document.getElementById('status').textContent=(job.status||'')+' – '+(job.message||'');
+    if(job.status==='done'){
+      clearInterval(pollTimer); pollTimer=null; document.getElementById('btn').disabled=false; showErr('');
+      if(job.output){ const url='/output/'+job.output; const player=document.getElementById('player'); player.src=url; player.load();
+        const dl=document.getElementById('download'); dl.href=url; dl.style.display='inline-block';
+        const probe=job.probe||{}; const fmt=probe.format||{}; const st=(probe.streams||[])[0]||{};
+        let meta=(st.width?st.width+'x'+st.height+' • ':'')+(fmt.duration?(Math.round(fmt.duration*10)/10+'s'):'')+' • echte KI-Videoquelle: LTX';
+        if(job.subtitles) meta += ' • SRT verfügbar';
+        if(job.audio) meta += ' • Audio verfügbar';
+        document.getElementById('meta').textContent=meta;
+        const extra = (job.subtitles?` <a class="pill" href="/output/${job.subtitles}" download>SRT herunterladen</a>`:'') + (job.audio?` <a class="pill" href="/output/${job.audio}" download>Audio herunterladen</a>`:'');
+        document.getElementById('meta').insertAdjacentHTML('afterend', extra?`<span id="extraLinks">${extra}</span>`:''); }
+      loadJobs();
+    }
+    if(job.status==='error'){
+      clearInterval(pollTimer); pollTimer=null; document.getElementById('btn').disabled=false;
+      document.getElementById('status').textContent='Fehler – '+(job.message||'Unbekannt');
+      showErr('Fehler: '+(job.message||'Unbekannt')+'  (Du kannst „Erneut versuchen“ klicken. Keine kostenpflichtige Alternative wird gestartet.)');
+      loadJobs();
+    }
+  }catch(e){}
+}
+async function loadJobs(){
+  try{ const res=await fetch('/api/jobs'); const data=await res.json(); const jobs=data.jobs||[];
+    if(!jobs.length){ document.getElementById('jobs').textContent='Noch keine Jobs.'; return; }
+    document.getElementById('jobs').innerHTML=jobs.map(j=>{ const link=j.output?`<a href="/output/${j.output}" target="_blank">Öffnen</a>`:''; const retry=j.status==='error'?` <button class="btn2" onclick="retryJob('${j.id}')">Retry</button>`:''; return `<div class="proj"><div><div><strong>${escapeHtml((j.prompt||'').slice(0,70))}</strong></div><div class="muted">${j.created_at||''} • ${j.status||''} ${j.output?'• MP4':''}</div><div class="muted">${escapeHtml((j.message||'').slice(0,120))}</div></div><div style="display:flex;gap:8px;align-items:center">${link}${retry}</div></div>`; }).join('');
+  }catch(e){}
+}
+async function retryJob(id){ lastJobId=id; currentJob=id; showErr(''); document.getElementById('btn').disabled=true; document.getElementById('status').textContent='Neuer Versuch...';
+  try{ const res=await fetch('/api/jobs/'+id+'/retry',{method:'POST'}); const job=await res.json(); if(!res.ok) throw new Error(job.error||'Fehler'); currentJob=job.id; if(pollTimer) clearInterval(pollTimer); pollTimer=setInterval(poll,1500); poll(); loadJobs(); }
+  catch(e){ showErr(e.message); document.getElementById('btn').disabled=false; }
+}
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+loadStatus(); loadJobs(); setVideoFormat();
+</script>
+</body>
+</html>
